@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check,
@@ -10,150 +10,14 @@ import {
   Wallet, WifiOff, X, Zap,
 } from 'lucide-react';
 
-type Feature = { id: string; eyebrow: string; title: string; copy: string; icon: typeof Contact; screen: string };
+import { features } from '@/data/features';
+import { explorerFeatures } from '@/data/features';
+import { integrationNames } from '@/data/integrations';
+import { journey } from '@/data/journey';
+import MotionAtmosphere from '@/components/hero/MotionAtmosphere';
+import Device from '@/components/device/Device';
 
-const features: Feature[] = [
-  { id: 'card', eyebrow: 'YOUR IDENTITY', title: 'A card that feels like you.', copy: 'Your photo, company logo, cover and every way to reach you — together on one beautiful, always-current card.', icon: Contact, screen: 'Digital card' },
-  { id: 'share', eyebrow: 'ONE TAP AWAY', title: 'Make the introduction effortless.', copy: 'Share by QR, link, WhatsApp, NFC, wallet or home-screen widget. The other person does not need the app.', icon: QrCode, screen: 'Share your card' },
-  { id: 'scan', eyebrow: 'CAPTURE THE MOMENT', title: 'Paper in. Contact remembered.', copy: 'Scan a paper business card or Doot QR, review the details, then save the person with the context of where you met.', icon: ScanLine, screen: 'Smart scanner' },
-  { id: 'notes', eyebrow: 'REMEMBER THE DETAILS', title: 'Talk. Doot takes the notes.', copy: 'With everyone’s permission, turn a conversation into a summary, transcript and the promises each side made.', icon: AudioLines, screen: 'AI Notetaker' },
-  { id: 'follow', eyebrow: 'CLOSE THE LOOP', title: 'The right nudge, at the right time.', copy: 'Plan follow-ups, see who has gone quiet, and reach out with a thoughtful message when it matters.', icon: Bell, screen: 'Follow-up list' },
-  { id: 'ai', eyebrow: 'YOUR RELATIONSHIP MEMORY', title: 'Ask your network anything.', copy: 'Find the person behind a detail, recall a meeting or ask what you promised. Doot searches your own saved context.', icon: Sparkles, screen: 'Ask Doot AI' },
-];
 
-const integrationNames = ['HubSpot', 'Pipedrive', 'Zoho', 'GoHighLevel', 'Zapier', 'CSV export', 'ChatGPT', 'Claude'];
-const explorerFeatures = [
-  { name: 'Contacts', group: 'CAPTURE', detail: 'A living contact profile with where you met, notes, voice notes, tags and the next step.' },
-  { name: 'Export & CRM', group: 'CAPTURE', detail: 'Choose contacts and send them to HubSpot, Pipedrive, Zoho, GoHighLevel, Zapier or CSV.' },
-  { name: 'Commitments', group: 'REMEMBER', detail: 'See what you owe and what they owe, with due dates, reminders and proof.' },
-  { name: 'Meetings', group: 'FOLLOW THROUGH', detail: 'Create Google Meet invitations or plan in-person meetings with a place and reminder.' },
-  { name: 'Messages', group: 'FOLLOW THROUGH', detail: 'Draft welcome, follow-up and thank-you messages in a friendly, formal or short tone.' },
-  { name: 'Celebrations', group: 'FOLLOW THROUGH', detail: 'Keep birthdays and anniversaries in view, with a wish ready in the mood you choose.' },
-  { name: 'My meetings', group: 'ASK AI', detail: 'Ask about today, tomorrow or one person and see the meeting in your timezone.' },
-  { name: 'Schedule a meeting', group: 'ASK AI', detail: 'Choose online or in-person, date, time and length from a short conversational form.' },
-  { name: 'Reminders', group: 'ASK AI', detail: 'Say what you need to remember, review the proposed reminder and approve it.' },
-  { name: 'Promises', group: 'ASK AI', detail: 'Ask what is owed, write a new promise down or mark a completed promise as kept.' },
-  { name: 'Write messages', group: 'ASK AI', detail: 'Rewrite a personal message, change its tone or language, then send it yourself.' },
-  { name: 'Birthday wishes', group: 'ASK AI', detail: 'Find who is celebrating and create a sweet, friendly, formal, short or funny wish.' },
-  { name: 'Reconnect & recall', group: 'ASK AI', detail: 'Recall past meetings and surface people you have not spoken to in a while.' },
-];
-const journey = [
-  { time: '09:00', title: 'A warm start', desc: 'A birthday reminder brings Maria to mind.', icon: Sparkles, tag: 'CELEBRATE' },
-  { time: '11:00', title: 'Meet & capture', desc: 'Share your QR and scan five paper cards.', icon: QrCode, tag: 'CONNECT' },
-  { time: '13:00', title: 'Lunch, remembered', desc: 'A conversation becomes notes and promises.', icon: Mic, tag: 'REMEMBER' },
-  { time: '16:00', title: 'Demo, on time', desc: 'Your meeting and context are one tap away.', icon: CalendarDays, tag: 'FOLLOW THROUGH' },
-  { time: '19:00', title: 'Close the loop', desc: 'Ask AI drafts the follow-ups. You press send.', icon: Send, tag: 'RECONNECT' },
-];
-
-function Device({ mode, theme }: { mode: string; theme: string }) {
-  const landscape = mode === 'ai';
-  return (
-    <motion.div layout className={`device-wrap ${landscape ? 'device-landscape' : ''}`}>
-      <div className="device-aura" />
-      <motion.div layout className={`device ${landscape ? 'landscape' : ''}`}>
-        <div className="device-island"><span /></div>
-        <div className="device-top"><span>9:41</span><span>●●●  ▰</span></div>
-        <div className="device-screen">
-          <AnimatePresence mode="wait">
-            <motion.div key={mode} className="device-content" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .35 }}>
-              {mode === 'card' && <>
-                <div className="screen-greeting"><span>Good morning, Anna</span><MoreHorizontal size={16}/></div>
-                <div className="mini-profile"><div className="avatar avatar-large">AM</div><div><b>Anna Mathew</b><small>Founder · Brightleaf Studio</small></div><span className="verified">✓</span></div>
-                <div className="mini-card"><div className="mini-card-glow"/><span className="mini-brand">BRIGHTLEAF <i>✳</i></span><div className="mini-card-name">Make good<br/>things happen.</div><div className="mini-card-bottom"><span>anna@brightleaf.studio</span><span>↗</span></div></div>
-                <div className="screen-actions"><span><QrCode/> Share card</span><span><Contact/> My contacts</span></div>
-                <div className="screen-note"><span className="note-icon"><Bell size={13}/></span><div><b>Robert saved your card</b><small>Just now · New connection</small></div><span className="note-dot"/></div>
-              </>}
-              {mode === 'share' && <>
-                <div className="screen-heading">Share your card <small>Let’s make a connection.</small></div>
-                <div className="qr-panel"><div className="qr-code"><QrCode size={105} strokeWidth={1.3}/><span>DOOT</span></div><small>Scan to save Anna’s card</small><div className="online-pill"><i/> Available offline</div></div>
-                <div className="share-grid">{[['WhatsApp','◉'],['Copy link','↗'],['NFC tag','⌁'],['Wallet','▣']].map(([a,b])=><div key={a}><b>{b}</b><small>{a}</small></div>)}</div>
-                <div className="screen-footnote"><ShieldCheck size={13}/> No app needed to receive your card</div>
-              </>}
-              {mode === 'scan' && <>
-                <div className="screen-heading">Add a connection <small>Point, scan, and you’re done.</small></div>
-                <div className="scan-view"><div className="scan-corner tl"/><div className="scan-corner tr"/><div className="scan-corner bl"/><div className="scan-corner br"/><div className="scan-card"><b>ROBERT D’SOUZA</b><small>Partnerships · Harbor Foods</small><small>robert@harborfoods.co</small><small>+91 98765 43210</small></div><motion.div className="scan-beam" animate={{ y: [0, 110, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}/></div>
-                <div className="saved-toast"><CheckCircleIcon/> Contact details found <span>98%</span></div>
-                <div className="screen-button">Review contact <ArrowRight size={13}/></div>
-              </>}
-              {mode === 'notes' && <>
-                <div className="screen-heading">Conversation notes <small>Client catch-up · Today, 1:00 PM</small></div>
-                <div className="waveform">{Array.from({length:35},(_,i)=><motion.i key={i} animate={{height:[8,12+(i*7)%25,8]}} transition={{duration:.8+(i%5)*.12,repeat:Infinity,delay:i*.025}}/>)}</div>
-                <div className="transcript"><span>TRANSCRIPT</span><p><b>Anna</b> Let’s get the proposal across by Friday.</p><p><b>Robert</b> Perfect. I’ll share the product list tomorrow.</p></div>
-                <div className="summary-box"><b><Sparkles size={13}/> AI summary</b><p>Great conversation. Both sides have clear next steps.</p><div className="promise-row"><Check size={12}/> Send proposal · Friday</div><div className="promise-row"><Clock3 size={12}/> Product list · Tomorrow</div></div>
-              </>}
-              {mode === 'follow' && <>
-                <div className="screen-heading">Your next steps <small>Small moments. Strong relationships.</small></div>
-                {[['Priya Nair','Send the product brochure','Today · 5:00 PM'],['Robert Dsouza','Share the proposal','Tomorrow · 10:00 AM'],['Maria Joseph','Wish her a happy birthday','Friday · 9:00 AM']].map((r,i)=><div className="task-row" key={r[0]}><span className={`task-check t${i}`}>{i===0?'!':i===1?'↗':'✳'}</span><div><b>{r[0]}</b><small>{r[1]}</small><em>{r[2]}</em></div><MoreHorizontal size={14}/></div>)}
-                <div className="screen-button">View all reminders <ArrowRight size={13}/></div>
-              </>}
-              {mode === 'ai' && <>
-                <div className="ai-screen-head"><span className="ai-spark"><Sparkles size={16}/></span><div><b>Ask Doot</b><small>Your network, understood.</small></div><span className="ai-live">● READY</span></div>
-                <div className="ai-question">Who wanted a demo at the expo?</div>
-                <div className="ai-answer"><span className="ai-match">1 MATCH FOUND</span><div className="ai-person"><div className="avatar">RD</div><div><b>Robert Dsouza</b><small>Harbor Foods · Partnerships</small></div><span className="match-score">98%</span></div><p>Met at the Bengaluru Expo. He asked for a product demo and prefers morning meetings.</p><div className="ai-actions"><span>View profile</span><span>Plan follow-up ↗</span></div></div>
-                <div className="ai-input">Ask about a person, meeting or promise… <Send size={14}/></div>
-              </>}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-        <div className="device-home"/>
-      </motion.div>
-      <div className="device-orbit orbit-one"/><div className="device-orbit orbit-two"/>
-      <div className="float-chip chip-one"><span className="chip-icon"><CheckCheck size={14}/></span><span><b>Promise kept</b><small>Proposal sent</small></span></div>
-      <div className="float-chip chip-two"><span className="chip-icon chip-purple"><Users size={14}/></span><span><b>New connection</b><small>Robert saved your card</small></span></div>
-    </motion.div>
-  );
-}
-
-function MotionAtmosphere() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let frame = 0, raf = 0;
-    let pointer = { x: -1000, y: -1000 };
-    let particles: { x:number; y:number; vx:number; vy:number; r:number; phase:number }[] = [];
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-      canvas.style.width = '100%'; canvas.style.height = '100%';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = window.innerWidth < 700 ? 30 : 68;
-      particles = Array.from({length:count},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.2,r:Math.random()*1.7+.35,phase:Math.random()*Math.PI*2}));
-    };
-    const move = (e:MouseEvent) => {
-      pointer = {x:e.clientX,y:e.clientY};
-      const hero = document.querySelector<HTMLElement>('.hero-visual');
-      if(hero){const r=hero.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width-.5;const ny=(e.clientY-r.top)/r.height-.5;hero.style.setProperty('--tilt-x',`${nx*4}deg`);hero.style.setProperty('--tilt-y',`${-ny*4}deg`);}
-    };
-    const draw = () => {
-      frame += 1; ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
-      for (let i=0;i<particles.length;i++) {
-        const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
-        if(p.x<-10)p.x=window.innerWidth+10; if(p.x>window.innerWidth+10)p.x=-10;
-        if(p.y<-10)p.y=window.innerHeight+10; if(p.y>window.innerHeight+10)p.y=-10;
-        const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
-        if(dist<150){p.x+=dx/(dist||1)*-.12;p.y+=dy/(dist||1)*-.12;}
-        const alpha=.24+.36*(.5+.5*Math.sin(frame*.018+p.phase));
-        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(244,190,119,${alpha})`;ctx.fill();
-        for(let j=i+1;j<particles.length;j++){const q=particles[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<112){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(221,171,118,${(1-d/112)*.105})`;ctx.lineWidth=.7;ctx.stroke();}}
-      }
-      if(!reduceMotion) raf=requestAnimationFrame(draw);
-    };
-    const onScroll=()=>{const progress=Math.min(1,window.scrollY/(document.documentElement.scrollHeight-window.innerHeight||1));document.documentElement.style.setProperty('--scroll-progress',`${progress*100}%`);document.documentElement.style.setProperty('--scroll-y',`${window.scrollY}px`);document.documentElement.style.setProperty('--hero-parallax',`${Math.min(window.scrollY,520)*.045}px`);};
-    resize(); draw(); onScroll();
-    window.addEventListener('resize',resize);window.addEventListener('mousemove',move,{passive:true});window.addEventListener('scroll',onScroll,{passive:true});
-    const revealTargets=document.querySelectorAll('.section-heading,.compare-panel,.feature-layout,.explorer-grid,.explorer-detail,.ask-container,.orbit-layout,.trust-card,.price-card,.day-experience,.final-cta');
-    revealTargets.forEach(el=>el.classList.add('motion-reveal'));
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-in');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});
-    revealTargets.forEach(el=>observer.observe(el));
-    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('mousemove',move);window.removeEventListener('scroll',onScroll);observer.disconnect();};
-  },[]);
-  return <canvas ref={canvasRef} className="cosmos-canvas" aria-hidden="true"/>;
-}
 
 function CheckCircleIcon(){ return <span className="tiny-check"><Check size={10}/></span>; }
 

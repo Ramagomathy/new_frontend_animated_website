@@ -1,0 +1,237 @@
+.hero {
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    padding-top: 35px;
+    padding-bottom: 70px
+}
+
+.hero-copy {
+    padding: 35px 0 20px;
+    position: relative;
+    z-index: 2
+}
+
+.eyebrow {
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 9px
+}
+
+.eyebrow-dot,
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 12px var(--amber);
+    display: inline-block
+}
+
+.hero h1 {
+    font-size: clamp(54px, 6.5vw, 88px);
+    line-height: .99;
+    letter-spacing: -5.8px;
+    font-weight: 500;
+    margin: 29px 0 24px
+}
+
+.serif-accent {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--amber2);
+    font-weight: 500;
+    letter-spacing: -2px
+}
+
+.hero-lede {
+    max-width: 475px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 33px
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .25s, box-shadow .25s
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(223, 157, 83, .2)
+}
+
+.button-primary {
+    background: linear-gradient(120deg, #f0c17e, #d89550);
+    color: #24180e
+}
+
+.text-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--soft);
+    font-size: 12px
+}
+
+.hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 55px
+}
+
+.avatar-stack {
+    display: flex;
+    padding-left: 5px
+}
+
+.avatar-stack span {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    margin-left: -6px;
+    background: #5d5148;
+    display: grid;
+    place-items: center;
+    font-size: 8px;
+    color: white
+}
+
+.avatar-stack span:nth-child(2) {
+    background: #756b8d
+}
+
+.avatar-stack span:nth-child(3) {
+    background: #8b6948
+}
+
+.avatar-stack span:nth-child(4) {
+    background: var(--panel2);
+    color: var(--amber)
+}
+
+.hero-proof b,
+.hero-proof small {
+    display: block
+}
+
+.hero-proof b {
+    font-size: 11px
+}
+
+.hero-proof small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+.hero-visual {
+    min-height: 590px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px
+}
+
+.hero-visual:before {
+    content: "";
+    position: absolute;
+    width: 410px;
+    height: 410px;
+    border: 1px solid rgba(233, 173, 96, .09);
+    border-radius: 50%;
+    box-shadow: 0 0 100px rgba(205, 136, 62, .07), inset 0 0 80px rgba(205, 136, 62, .04)
+}
+
+.hero-visual:after {
+    content: "";
+    position: absolute;
+    width: 510px;
+    height: 510px;
+    border: 1px dashed rgba(233, 173, 96, .12);
+    border-radius: 50%;
+    animation: orbit 70s linear infinite
+}
+
+.hero-visual-label {
+    position: absolute;
+    z-index: 4;
+    font: 9px var(--mono);
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 9px
+}
+
+.label-top {
+    top: 48px;
+    left: 6%
+}
+
+.label-bottom {
+    bottom: 25px;
+    right: 8%
+}
+
+.hero-star {
+    position: absolute;
+    color: var(--amber);
+    font-size: 23px;
+    opacity: .75
+}
+
+.star-a {
+    top: 18%;
+    right: 16%;
+    animation: twinkle 3s infinite
+}
+
+.star-b {
+    bottom: 21%;
+    left: 9%;
+    font-size: 32px;
+    animation: twinkle 4s infinite .5s
+}
+
+.hero-bottomline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font: 9px var(--mono);
+    letter-spacing: 1.2px
+}
+
+.hero-bottomline span:last-child {
+    display: flex;
+    gap: 9px;
+    align-items: center
+}
