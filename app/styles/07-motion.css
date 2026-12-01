@@ -673,24 +673,6 @@ html {
     }
 }
 
-.stage-device .device-wrap {
-    animation: stageDeviceFloat 6s ease-in-out infinite
-}
-
-@keyframes stageDeviceFloat {
-
-    0%,
-    100% {
-        translate: 0 5px;
-        rotate: -1.2deg
-    }
-
-    50% {
-        translate: 0 -13px;
-        rotate: 1deg
-    }
-}
-
 .device-landscape .device {
     box-shadow: 0 0 60px rgba(191, 151, 255, .22), 0 30px 90px rgba(0, 0, 0, .3)
 }
@@ -844,32 +826,106 @@ html {
 }
 
 .trust-card {
-    transition: transform .5s cubic-bezier(.2, .8, .2, 1), border-color .4s, box-shadow .4s
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), border-color .4s, box-shadow .4s
 }
 
 .trust-card:hover {
-    transform: translateY(-10px) rotateX(3deg);
+    transform: translateY(-7px);
     border-color: rgba(231, 177, 108, .35);
-    box-shadow: 0 25px 65px rgba(0, 0, 0, .22), 0 0 30px rgba(231, 177, 108, .06)
+    box-shadow: 0 22px 52px rgba(0, 0, 0, .24), 0 0 34px rgba(231, 177, 108, .09)
+}
+
+@keyframes trust-connector {
+    to {
+        background-position: -200% 0
+    }
+}
+
+@keyframes trust-connector-vertical {
+    to {
+        background-position: 0 -200%
+    }
+}
+
+@keyframes trust-connector-dot {
+    0% { left: 0 }
+    100% { left: calc(100% - 9px) }
+}
+
+@keyframes trust-connector-dot-vertical {
+    0% { top: 0 }
+    100% { top: calc(100% - 9px) }
+}
+
+@keyframes trust-offline-icon {
+    0%, 42%, 58%, 100% { opacity: 1; transform: scale(1) }
+    50% { opacity: .15; transform: scale(.8) }
+}
+
+@keyframes trust-online-icon {
+    0%, 42%, 58%, 100% { opacity: 0; transform: scale(.8) }
+    50% { opacity: 1; transform: scale(1) }
+}
+
+@keyframes trust-offline-label {
+    0%, 42%, 58%, 100% { opacity: 1 }
+    50% { opacity: 0 }
+}
+
+@keyframes trust-online-label {
+    0%, 42%, 58%, 100% { opacity: 0 }
+    50% { opacity: 1 }
+}
+
+@keyframes trust-status {
+    0%, 42%, 58%, 100% { background: #c2915f; box-shadow: 0 0 8px rgba(231, 177, 108, .45) }
+    50% { background: #a7bd8e; box-shadow: 0 0 8px rgba(167, 189, 142, .6) }
+}
+
+@keyframes trust-network-flow {
+    to { stroke-dashoffset: -18 }
+}
+
+@keyframes trust-node-pulse {
+    0%, 100% { opacity: .62; transform: scale(.92) }
+    50% { opacity: 1; transform: scale(1.13) }
+}
+
+@keyframes trust-message-arrive {
+    0%, 8% { opacity: 0; transform: translateY(5px) }
+    18%, 78% { opacity: 1; transform: translateY(0) }
+    90%, 100% { opacity: .7; transform: translateY(-2px) }
+}
+
+@keyframes trust-approval-pulse {
+    0%, 75%, 100% { opacity: .72 }
+    84% { opacity: 1; filter: drop-shadow(0 0 5px rgba(231, 177, 108, .55)) }
 }
 
 .price-card {
-    transition: transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .55s, border-color .4s
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .4s, border-color .35s
 }
 
 .price-card:hover {
-    transform: translateY(-11px) scale(1.015);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .28), 0 0 35px rgba(231, 177, 108, .09)
+    transform: translateY(-5px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .26), 0 0 28px rgba(231, 177, 108, .08)
 }
 
-.price-pro {
-    animation: proHalo 5s ease-in-out infinite
+.price-card.price-selected {
+    transform: scale(1.02)
+}
+
+.price-card.price-selected:hover {
+    transform: translateY(-5px) scale(1.02)
 }
 
 @keyframes proHalo {
-    50% {
-        box-shadow: 0 0 0 1px rgba(235, 183, 121, .3), 0 25px 80px rgba(235, 183, 121, .11)
-    }
+    50% { opacity: .76; transform: scale(1.025) }
+}
+
+@keyframes price-sparkle {
+    0%, 70%, 100% { opacity: .72; transform: rotate(0) scale(.92) }
+    82% { opacity: 1; transform: rotate(28deg) scale(1.16); filter: drop-shadow(0 0 5px rgba(231, 177, 108, .65)) }
 }
 
 .day-visual {
@@ -1019,6 +1075,14 @@ html {
     .price-card:hover {
         transform: none
     }
+
+    .price-card.price-selected {
+        transform: scale(1.01)
+    }
+
+    .price-card.price-selected:hover {
+        transform: scale(1.01)
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1040,6 +1104,9 @@ html {
     .ticker-track,
     .orbit-ring,
     .orbit-node,
+    .trust-grid:before,
+    .trust-grid:after,
+    .trust-card *,
     .price-pro,
     .button-primary:before {
         animation: none !important
@@ -1047,6 +1114,11 @@ html {
 
     .device {
         transition: none !important
+    }
+
+    .device.landscape,
+    .story-device-inner:after {
+        animation: none !important
     }
 }
 
@@ -1087,5 +1159,233 @@ html {
     100% {
         transform: rotateZ(0deg) rotateY(0) rotateX(2deg) scale(1);
         filter: brightness(1)
+    }
+}
+
+@media(max-width:1000px) {
+    .core-feature-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .ask-container {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: 24px
+    }
+
+    .core-feature-detail {
+        grid-template-columns: minmax(120px, .7fr) minmax(130px, .8fr) minmax(0, 1.5fr)
+    }
+
+    .core-feature-detail .explorer-detail-mark {
+        grid-column: 1 / -1
+    }
+}
+
+@media(max-width:1180px) {
+    .feature-explorer-section,
+    .core-feature-section {
+        width: 100%;
+        margin-left: 0
+    }
+
+    .story-layout .ask-section {
+        width: 100%
+    }
+
+    .story-layout .ecosystem-section,
+    .story-layout .trust-section {
+        width: 100%
+    }
+
+    .ask-container {
+        gap: 30px
+    }
+
+    .ask-device-stage .device-wrap.device-landscape {
+        transform: scale(.78)
+    }
+
+    .story-layout .core-feature-section {
+        width: 100%
+    }
+
+    .explorer-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0
+    }
+
+    .explorer-feature-content {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr)
+    }
+}
+
+@media(max-width:1000px) {
+    .ask-device-stage .device-wrap.device-landscape {
+        transform: scale(.7)
+    }
+}
+
+@media(max-width:720px) {
+    .feature-explorer-section {
+        padding-top: 65px;
+        padding-bottom: 70px
+    }
+
+    .ask-section .ask-container {
+        width: calc(100% - 36px);
+        align-items: center;
+        padding-inline: 18px
+    }
+
+    .ask-device-stage {
+        width: 100%;
+        min-height: 270px
+    }
+
+    .ask-device-stage .device-wrap.device-landscape {
+        width: min(600px, calc(100vw - 48px));
+        height: auto;
+        aspect-ratio: 600 / 390;
+        transform: none
+    }
+
+    .ask-device-stage .device.landscape {
+        width: 95%;
+        height: auto;
+        aspect-ratio: 570 / 340
+    }
+
+    .ai-conversation {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: 8px
+    }
+
+    .ai-question {
+        padding: 8px;
+        font-size: 8px
+    }
+
+    .ai-answer {
+        padding: 8px
+    }
+
+    .ai-answer p {
+        font-size: 7px
+    }
+
+    .explorer-showcase {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .explorer-phone-stage {
+        min-height: 470px
+    }
+
+    .explorer-phone-stage .story-phone-shared {
+        transform: scale(.84)
+    }
+
+    .explorer-feature-content {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .explorer-groups button {
+        font-size: 6px;
+        padding-inline: 6px
+    }
+
+    .explorer-feature-row {
+        min-height: 46px
+    }
+
+    .explorer-story-detail {
+        min-height: 260px;
+        padding: 24px 20px 62px
+    }
+
+    .explorer-story-detail h3 {
+        font-size: 27px
+    }
+
+    .core-feature-section {
+        padding-top: 45px;
+        padding-bottom: 75px
+    }
+
+    .core-feature-tiles {
+        gap: 7px
+    }
+
+    .core-feature-tile {
+        min-height: 56px;
+        gap: 7px;
+        padding-inline: 8px;
+        font-size: 8px
+    }
+
+    .core-feature-index {
+        font-size: 7px
+    }
+
+    .core-feature-tile>svg:not(.core-feature-progress):not(:last-child) {
+        width: 15px
+    }
+
+    .core-feature-tile>svg:last-child {
+        width: 12px
+    }
+
+    .core-feature-detail {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 17px
+    }
+
+    .core-feature-detail .explorer-detail-mark {
+        grid-column: auto
+    }
+
+    .feature-dashboard-scene {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "activity" "card" "contacts" "followups" "commitments";
+        gap: 10px;
+        padding: 20px 18px 62px
+    }
+
+    .dashboard-panel {
+        padding: 13px
+    }
+
+    .dashboard-contacts,
+    .dashboard-followups {
+        transform: none
+    }
+
+    .dashboard-orbit {
+        width: 110%;
+        left: -5%
+    }
+}
+
+@media(max-width:390px) {
+    .ask-section .ask-container {
+        width: calc(100% - 28px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .dashboard-panel,
+    .dashboard-chart i,
+    .explorer-story-detail:after,
+    .explorer-phone-live i,
+    .explorer-phone-stage:after,
+    .ask-device-stage:after,
+    .explorer-feature-row[aria-selected="true"]:after,
+    .core-feature-progress path {
+        animation: none !important
     }
 }

@@ -32,7 +32,7 @@ body {
     color: var(--text);
     font-family: var(--font);
     font-size: 14px;
-    overflow-x: hidden
+    overflow-x: clip
 }
 
 a {
@@ -49,13 +49,141 @@ button {
     position: relative;
     min-height: 100vh;
     background: radial-gradient(ellipse at 75% 8%, rgba(115, 76, 38, .11), transparent 28%), var(--bg);
-    overflow: hidden;
+    overflow: clip;
     isolation: isolate
 }
 
 .container {
     width: min(1180px, calc(100% - 64px));
     margin-inline: auto
+}
+
+.story-layout {
+    --story-width: min(1440px, calc(100vw - 64px));
+    width: min(1440px, calc(100% - 64px));
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 430px);
+    gap: 28px;
+    align-items: stretch;
+    position: relative
+}
+
+.story-content {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0
+}
+
+.story-content .container {
+    width: 100%
+}
+
+.story-device-rail {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 4
+}
+
+.feature-explorer-section {
+    width: var(--story-width);
+    margin-left: 0
+}
+
+.core-feature-section {
+    width: var(--story-width)
+}
+
+.story-device-inner {
+    position: sticky;
+    top: max(24px, calc((100vh - 490px) / 2));
+    height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px
+}
+
+.story-device-inner:before,
+.story-device-inner:after {
+    content: "";
+    position: absolute;
+    width: 410px;
+    height: 410px;
+    border: 1px solid rgba(233, 173, 96, .09);
+    border-radius: 50%;
+    box-shadow: 0 0 100px rgba(205, 136, 62, .07), inset 0 0 80px rgba(205, 136, 62, .04);
+    pointer-events: none
+}
+
+.story-device-inner:after {
+    width: 510px;
+    height: 510px;
+    border-style: dashed;
+    border-color: rgba(233, 173, 96, .12);
+    box-shadow: none;
+    animation: orbit 70s linear infinite
+}
+
+.story-device-inner .hero-constellation {
+    inset: -7% -5%;
+}
+
+.story-device-inner .hero-visual-label {
+    z-index: 5
+}
+
+.story-device-inner .label-top {
+    top: 8px;
+    left: 3%
+}
+
+.story-device-inner .label-bottom {
+    bottom: 8px;
+    right: 3%
+}
+
+.story-device-inner .chip-one {
+    right: 0
+}
+
+.story-device-inner .chip-two {
+    left: 0
+}
+
+.story-device-inner .device-wrap.device-landscape {
+    transform: scale(.72);
+    transform-origin: center
+}
+
+.story-device-inner .star-a {
+    top: 15%;
+    right: 8%
+}
+
+.story-device-inner .star-b {
+    bottom: 14%;
+    left: 4%
+}
+
+.light .story-device-inner:before {
+    border-color: rgba(184, 120, 54, .16)
+}
+
+.light .story-device-inner:after {
+    border-color: rgba(184, 120, 54, .2)
+}
+
+.story-content > .hero {
+    display: block;
+    min-height: 620px;
+    padding-top: 85px
+}
+
+.story-content > .hero .hero-copy {
+    max-width: 670px
 }
 
 .ambient {

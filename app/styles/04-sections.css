@@ -296,11 +296,25 @@
     font: 8px var(--mono);
     letter-spacing: 1px;
     color: #777;
-    pointer-events: none
+    pointer-events: none;
+    z-index: 5
 }
 
-.compare-instruction span:nth-child(2) {
+.compare-instruction span:nth-child(2),
+.compare-play-toggle {
     color: #dca969
+}
+
+.compare-play-toggle {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer
 }
 
 .feature-section {

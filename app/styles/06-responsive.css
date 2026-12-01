@@ -16,10 +16,6 @@
         transform: scale(.85)
     }
 
-    .hero-visual .device-wrap {
-        margin-left: -20px
-    }
-
     .section {
         padding: 95px 0
     }
@@ -31,23 +27,16 @@
 
     .feature-stage {
         grid-template-columns: 1fr;
-        min-height: 650px;
+        min-height: 460px;
         padding: 30px
     }
 
     .stage-copy {
-        max-width: 300px
+        max-width: min(100%, 560px)
     }
 
     .stage-copy h3 {
         font-size: 29px
-    }
-
-    .stage-device {
-        position: absolute;
-        right: -35px;
-        top: 120px;
-        transform: scale(.75)
     }
 
     .stage-caption {
@@ -349,14 +338,14 @@
     }
 
     .feature-stage {
-        min-height: 590px;
+        min-height: 420px;
         display: block;
         padding: 25px 20px
     }
 
     .stage-copy {
         padding: 0;
-        max-width: 220px
+        max-width: 100%
     }
 
     .stage-copy h3 {
@@ -366,28 +355,12 @@
 
     .stage-copy p {
         font-size: 10px;
-        max-width: 210px
+        max-width: 450px
     }
 
     .stage-pills {
         font-size: 8px;
         margin-top: 15px
-    }
-
-    .stage-device {
-        position: absolute;
-        top: 210px;
-        right: -12px;
-        transform: scale(.68);
-        transform-origin: top right
-    }
-
-    .stage-device .device-wrap {
-        transform: scale(.85)
-    }
-
-    .stage-device .device-landscape {
-        transform: scale(.6)
     }
 
     .stage-caption {
@@ -480,6 +453,23 @@
         grid-template-columns: 1fr;
         gap: 9px;
         margin-top: 30px
+    }
+
+    .trust-grid:before {
+        top: 0;
+        left: 50%;
+        right: auto;
+        width: 1px;
+        height: 100%;
+        background-size: 100% 200%;
+        background-image: linear-gradient(180deg, transparent, rgba(231, 177, 108, .08) 8%, rgba(231, 177, 108, .5) 50%, rgba(231, 177, 108, .08) 92%, transparent);
+        animation-name: trust-connector-vertical
+    }
+
+    .trust-grid:after {
+        top: 0;
+        left: calc(50% - 4.5px);
+        animation-name: trust-connector-dot-vertical
     }
 
     .trust-card {
@@ -645,13 +635,8 @@
         right: 1%
     }
 
-    .stage-device {
-        right: -36px;
-        transform: scale(.58)
-    }
-
     .feature-stage {
-        min-height: 560px
+        min-height: 420px
     }
 
     .orbit-scene {
@@ -740,5 +725,45 @@
 
     .chat-compose input {
         font-size: 8px
+    }
+}
+
+@media(max-width:1180px) {
+    .story-layout {
+        display: block;
+        width: min(100% - 42px, 850px)
+    }
+
+    .story-device-rail {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        width: 160px;
+        height: 220px;
+        z-index: 26;
+        pointer-events: none
+    }
+
+    .story-device-inner {
+        position: relative;
+        top: auto;
+        height: 220px
+    }
+
+    .story-device-inner .device-wrap {
+        transform: scale(.4);
+        transform-origin: center
+    }
+
+    .story-device-inner .device-wrap.device-landscape {
+        transform: scale(.25)
+    }
+
+    .story-device-inner .hero-constellation,
+    .story-device-inner .hero-visual-label,
+    .story-device-inner .hero-star,
+    .story-device-inner:before,
+    .story-device-inner:after {
+        display: none
     }
 }
