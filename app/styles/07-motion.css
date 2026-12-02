@@ -1392,3 +1392,11 @@ html {
         animation-iteration-count: 1 !important
     }
 }
+
+.site.light .hero h1,
+.site.light .section-heading h2,
+.site.light .trust-heading h2,
+.site.light .ask-copy h2,
+.site.light .final-cta h2 {
+    color: var(--text)
+}
