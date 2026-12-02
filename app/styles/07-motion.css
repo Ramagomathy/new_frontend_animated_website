@@ -1305,8 +1305,8 @@ html {
         padding: 24px 20px 62px
     }
 
-    .explorer-story-detail h3 {
-        font-size: 27px
+    .explorer-detail.explorer-story-detail h3 {
+        font-size: 30px
     }
 
     .core-feature-section {
@@ -1383,9 +1383,12 @@ html {
     .explorer-story-detail:after,
     .explorer-phone-live i,
     .explorer-phone-stage:after,
-    .ask-device-stage:after,
-    .explorer-feature-row[aria-selected="true"]:after,
-    .core-feature-progress path {
+    .ask-device-stage:after {
         animation: none !important
+    }
+
+    .core-feature-autoplay .core-feature-active .core-feature-progress > span {
+        animation-duration: 8s !important;
+        animation-iteration-count: 1 !important
     }
 }

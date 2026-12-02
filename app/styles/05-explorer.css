@@ -1670,31 +1670,19 @@
     transition: color .2s, padding .2s, background .2s
 }
 
-.explorer-feature-row { position: relative; }
-
 .explorer-progress {
-  position: absolute; left: 0; bottom: -1px;
-  height: 2px; width: 0; border-radius: 2px;
-  background: var(--accent, #F28C38);
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    z-index: 1;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--amber);
+    box-shadow: 0 0 10px rgba(233, 173, 96, .55);
 }
 .explorer-autoplay .explorer-progress { animation: bar 5.5s linear forwards; }
 .explorer-autoplay.paused .explorer-progress { animation-play-state: paused; }
-@keyframes bar { from { width: 0; } to { width: 100%; } }
-
-.explorer-feature-row:after {
-    position: absolute;
-    right: auto;
-    bottom: -1px;
-    left: 0;
-    display: block;
-    height: 2px;
-    z-index: 1;
-    background: var(--amber);
-    box-shadow: 0 0 10px rgba(233, 173, 96, .55);
-    content: "";
-    width: 0;
-    pointer-events: none
-}
 
 .explorer-feature-row[aria-selected="true"]:before {
     position: absolute;
@@ -1705,14 +1693,6 @@
     background: rgba(233, 173, 96, .18);
     content: "";
     pointer-events: none
-}
-
-.explorer-autoplay .explorer-feature-row[aria-selected="true"]:after {
-    animation: bar 5.5s linear forwards
-}
-
-.explorer-autoplay.paused .explorer-feature-row[aria-selected="true"]:after {
-    animation-play-state: paused
 }
 
 @keyframes bar {
@@ -1762,16 +1742,25 @@
     transform: none
 }
 
-.explorer-story-detail {
+.explorer-detail.explorer-story-detail {
     position: relative;
     display: flex;
     min-height: 340px;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     margin: 0;
     padding: 30px 28px 65px;
+    text-align: center;
     overflow: hidden;
     background: radial-gradient(ellipse at 86% 12%, rgba(233, 173, 96, .13), transparent 50%), linear-gradient(150deg, var(--panel2), var(--panel))
+}
+
+.explorer-story-detail > div:first-child {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
 }
 
 .explorer-story-detail:after {
@@ -1787,28 +1776,29 @@
     animation: orbit 75s linear infinite
 }
 
-.explorer-story-detail .eyebrow {
-    font-size: 8px
+.explorer-detail.explorer-story-detail .eyebrow {
+    font-size: 9px
 }
 
-.explorer-story-detail h3 {
+.explorer-detail.explorer-story-detail h3 {
     margin: 17px 0 12px;
-    font-size: clamp(24px, 3vw, 36px);
+    font-size: clamp(28px, 3vw, 40px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.2;
     letter-spacing: -1px
 }
 
-.explorer-story-detail p {
-    max-width: 34em;
+.explorer-detail.explorer-story-detail p {
+    width: 100%;
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8
+    font-size: 13px;
+    line-height: 2.1
 }
 
-.explorer-story-detail .explorer-detail-mark {
-    margin-top: 22px
+.explorer-detail.explorer-story-detail .explorer-detail-mark {
+    margin-top: 22px;
+    font-size: 8px
 }
 
 .explorer-step-nav {
@@ -1890,32 +1880,29 @@
 
 .core-feature-progress {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
     z-index: 0;
-    overflow: visible;
-    pointer-events: none
+    overflow: hidden;
+    background: rgba(233, 173, 96, .14);
+    pointer-events: none;
 }
 
-.core-feature-progress path {
-    fill: none;
-    stroke: var(--amber);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-    opacity: 0;
-    vector-effect: non-scaling-stroke;
+.core-feature-progress > span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--amber);
+    box-shadow: 0 0 8px rgba(233, 173, 96, .55);
 }
 
-.core-feature-autoplay .core-feature-active .core-feature-progress path {
-    opacity: 1;
-  animation: core-feature-progress 5.5s linear forwards;
+.core-feature-autoplay .core-feature-active .core-feature-progress > span {
+    animation: core-feature-progress 8s linear forwards;
 }
 
-.core-feature-autoplay.paused .core-feature-active .core-feature-progress path {
+.core-feature-autoplay.paused .core-feature-active .core-feature-progress > span {
     animation-play-state: paused
 }
 
@@ -1926,14 +1913,20 @@
 
 @keyframes core-feature-progress {
     to {
-        stroke-dashoffset: 0
+        width: 100%
     }
 }
 
-.core-feature-tile:hover,
-.core-feature-tile.core-feature-active {
+.core-feature-tile:hover:not(.core-feature-active) {
     transform: translateY(-2px);
     border-color: rgba(233, 173, 96, .5);
+    background: linear-gradient(145deg, rgba(233, 173, 96, .09), rgba(255, 255, 255, .018));
+    color: var(--text)
+}
+
+.core-feature-tile.core-feature-active {
+    transform: translateY(-2px);
+    border-color: var(--line);
     background: linear-gradient(145deg, rgba(233, 173, 96, .09), rgba(255, 255, 255, .018));
     color: var(--text)
 }

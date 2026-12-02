@@ -1,7 +1,7 @@
 'use client';
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check,
   CheckCheck, ChevronDown, CircleHelp, Clock3, Contact, Copy,
@@ -72,7 +72,6 @@ export default function Home() {
   const [plan, setPlan] = useState('Pro');
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'yearly'>('monthly');
   const [activeMoment, setActiveMoment] = useState(0);
-  const [dayHoverPaused, setDayHoverPaused] = useState(false);
   const [dayFocusPaused, setDayFocusPaused] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeChapter, setActiveChapter] = useState('top');
@@ -81,10 +80,10 @@ export default function Home() {
   const coreFeaturesRef = useRef<HTMLElement>(null);
   const pricingSectionRef = useRef<HTMLElement>(null);
   const daySectionRef = useRef<HTMLElement>(null);
-  const explorerInView = useInView(explorerSectionRef, { amount: 0.15 });
-  const coreFeaturesInView = useInView(coreFeaturesRef, { amount: 0.15 });
+  const explorerInView = useInView(explorerSectionRef, { amount: 0.01 });
+  const coreFeaturesInView = useInView(coreFeaturesRef, { amount: 0.01 });
   const pricingInView = useInView(pricingSectionRef, { amount: 0.2, once: true });
-  const dayInView = useInView(daySectionRef, { amount: 0.2 });
+  const dayInView = useInView(daySectionRef, { amount: 0.01 });
   const current = useMemo(() => features.find(f => f.id === activeFeature) ?? features[0], [activeFeature]);
   const isLight = theme === 'light';
   const explorerGroups = [
@@ -136,14 +135,37 @@ export default function Home() {
   }, [integrationSectionInView]);
 
   useEffect(() => {
-    if (!dayInView || dayHoverPaused || dayFocusPaused || reduceMotion) return;
+    if (!dayInView || dayFocusPaused) return;
 
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveMoment((currentMoment) => (currentMoment + 1) % journey.length);
-    }, 5000);
+    }, 8000);
 
-    return () => window.clearInterval(timer);
-  }, [dayFocusPaused, dayHoverPaused, dayInView, reduceMotion]);
+    return () => window.clearTimeout(timer);
+  }, [activeMoment, dayFocusPaused, dayInView]);
+
+  useEffect(() => {
+    if (!explorerInView || explorerPaused) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveExplorer((currentIndex) => (currentIndex + 1) % explorerFeatures.length);
+    }, 5500);
+
+    return () => window.clearTimeout(timer);
+  }, [activeExplorer, explorerInView, explorerPaused]);
+
+  useEffect(() => {
+    if (!coreFeaturesInView || coreFeaturePaused) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveFeature((currentFeature) => {
+        const currentIndex = features.findIndex((feature) => feature.id === currentFeature);
+        return features[(currentIndex + 1) % features.length].id;
+      });
+    }, 8000);
+
+    return () => window.clearTimeout(timer);
+  }, [activeFeature, coreFeaturePaused, coreFeaturesInView]);
 
   return (
     <main className={isLight ? 'site light' : 'site'}>
@@ -159,8 +181,7 @@ export default function Home() {
         <div className="nav-right"><button className="theme-toggle" aria-label="Toggle theme" onClick={() => setTheme(isLight ? 'dark' : 'light')}>{isLight ? <Moon size={16} /> : <Sun size={16} />}<span>{isLight ? 'Light' : 'Dark'}</span></button><a href="#plans" className="nav-cta">Get started <ArrowUpRight size={15} /></a><button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button></div>
       </nav>
 
-      <LayoutGroup id="doot-story-phone">
-        <div className="story-layout">
+      <div className="story-layout">
           <div className="story-content">
             <section className="hero container" id="top" data-device-story>
               <div className="hero-copy">
@@ -180,11 +201,7 @@ export default function Home() {
               <ComparisonPanel />
             </section>
 
-            <section ref={explorerSectionRef} className={`section feature-section feature-explorer-section${explorerPaused ? ' paused' : ''}${explorerInView && !reduceMotion ? ' explorer-autoplay' : ''}`} id="features" data-device-story
-              onPointerMove={(event) => {
-                if (event.pointerType === 'mouse') setExplorerPaused(true);
-              }}
-              onPointerLeave={() => setExplorerPaused(false)}
+            <section ref={explorerSectionRef} className={`section feature-section feature-explorer-section${explorerPaused ? ' paused' : ''}${explorerInView ? ' explorer-autoplay' : ''}`} id="features" data-device-story
               onFocusCapture={(event) => {
                 if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setExplorerPaused(true);
               }}
@@ -195,11 +212,13 @@ export default function Home() {
                 <div className="section-heading"><div><div className="eyebrow">03 — THE FEATURE EXPLORER</div><h2>Thirteen ways<br /><span className="serif-accent">to keep the thread.</span></h2></div><p>Go deeper into the moments that turn a first hello into a lasting relationship. Watch them play, or choose any one.</p></div>
                 <div className="explorer-showcase">
                   <div className="explorer-phone-stage">
-                    {activeChapter === 'features' ? (
-                      <motion.div className="story-phone-shared" layoutId="story-phone" transition={{ layout: { duration: .75, ease: [0.22, 1, 0.36, 1] } }}>
-                        <Device mode="explorer" theme={theme} featureIndex={activeExplorer} />
-                      </motion.div>
-                    ) : <div className="explorer-phone-placeholder" aria-hidden="true"><span>LIVE PRODUCT PREVIEW</span></div>}
+                    <AnimatePresence initial={false}>
+                      {activeChapter === 'features' ? (
+                        <motion.div key="feature-preview" className="story-phone-shared" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .25 }}>
+                          <Device mode="explorer" theme={theme} featureIndex={activeExplorer} />
+                        </motion.div>
+                      ) : <motion.div key="feature-placeholder" className="explorer-phone-placeholder" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .25 }}><span>LIVE PRODUCT PREVIEW</span></motion.div>}
+                    </AnimatePresence>
                   </div>
                   <div className="explorer-feature-content">
                     <div className="explorer-controls">
@@ -210,11 +229,12 @@ export default function Home() {
                         {explorerFeatures.slice(explorerGroups[activeExplorerGroup].start, explorerGroups[activeExplorerGroup].end).map((feature, offset) => {
                           const index = explorerGroups[activeExplorerGroup].start + offset;
                           const Icon = explorerIcons[index];
-                          return <button key={feature.name} role="tab" aria-selected={activeExplorer === index} className="explorer-feature-row" onClick={() => selectExplorerFeature(index)} onAnimationEnd={(event) => {
-                            if (event.animationName === 'bar' && activeExplorer === index && !explorerPaused && explorerInView && !reduceMotion) {
-                              setActiveExplorer((currentIndex) => (currentIndex + 1) % explorerFeatures.length);
-                            }
-                          }}><span className="explorer-index">{String(index + 1).padStart(2, '0')}</span><span className="explorer-feature-icon"><Icon size={17} /></span><span>{feature.name}</span><ArrowUpRight size={14} />{activeExplorer === index && <span className="explorer-progress" aria-hidden="true" />}</button>;
+                          return <button key={feature.name} role="tab" aria-selected={activeExplorer === index} className="explorer-feature-row" onClick={() => selectExplorerFeature(index)}>
+                            <span className="explorer-index">{String(index + 1).padStart(2, '0')}</span><span className="explorer-feature-icon"><Icon size={17} /></span><span>{feature.name}</span><ArrowUpRight size={14} />
+                            {activeExplorer === index && (
+                              <span key={`${activeExplorer}-${explorerPaused}`} className="explorer-progress" aria-hidden="true" />
+                            )}
+                          </button>;
                         })}
                       </div>
                       <div className="feature-explorer-link"><span>Six core features, one connected flow</span><a href="#all-features">Explore the core features <ArrowRight size={14} /></a></div>
@@ -235,11 +255,7 @@ export default function Home() {
               </div>
             </section>
 
-            <section ref={coreFeaturesRef} className={`section all-features-section core-feature-section container${coreFeaturesInView && !reduceMotion ? ' core-feature-autoplay' : ''}${coreFeaturePaused ? ' paused' : ''}`} id="all-features" data-device-story data-active-feature={activeFeature}
-              onPointerMove={(event) => {
-                if (event.pointerType === 'mouse') setCoreFeaturePaused(true);
-              }}
-              onPointerLeave={() => setCoreFeaturePaused(false)}
+            <section ref={coreFeaturesRef} className={`section all-features-section core-feature-section container${coreFeaturesInView ? ' core-feature-autoplay' : ''}${coreFeaturePaused ? ' paused' : ''}`} id="all-features" data-device-story data-active-feature={activeFeature}
               onFocusCapture={(event) => {
                 if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setCoreFeaturePaused(true);
               }}
@@ -249,11 +265,7 @@ export default function Home() {
               <div className="section-heading"><div><div className="eyebrow">03B — ONE APP. EVERY FOLLOW-THROUGH.</div><h2>From first hello<br /><span className="serif-accent">to what happens next.</span></h2></div><p>Not another place to store names. A thoughtful companion for every step of building a relationship. Select a feature to see how it helps.</p></div>
               <div className="core-feature-tiles">{features.map((feature, index) => {
                 const Icon = feature.icon; return <button key={feature.id} className={`core-feature-tile ${activeFeature === feature.id ? 'core-feature-active' : ''}`} onClick={() => setActiveFeature(feature.id)} aria-pressed={activeFeature === feature.id}>
-                  <svg className="core-feature-progress" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" onAnimationEnd={() => {
-                    if (activeFeature === feature.id && coreFeaturesInView && !coreFeaturePaused && !reduceMotion) {
-                      setActiveFeature(features[(index + 1) % features.length].id);
-                    }
-                  }}><path d="M 10 1 H 89 Q 99 1 99 11 V 89 Q 99 99 89 99 H 11 Q 1 99 1 89 V 11 Q 1 1 10 1 Z" pathLength="100" /></svg>
+                  <span className="core-feature-progress" aria-hidden="true"><span /></span>
                   <span className="core-feature-index">{String(index + 1).padStart(2, '0')}</span><Icon size={18} /><span>{feature.screen}</span><ArrowUpRight size={14} /></button>
               })}</div>
               <div className="core-feature-detail" aria-live="polite"><span className="eyebrow">{current.eyebrow} · FEATURE {String(features.findIndex((feature) => feature.id === activeFeature) + 1).padStart(2, '0')}</span><h3>{current.title}</h3><p>{current.copy}</p><span className="explorer-detail-mark"><Sparkles size={15} /> ONE APP. EVERY FOLLOW-THROUGH.</span></div>
@@ -275,7 +287,9 @@ export default function Home() {
 
             <section className="section ask-section" id="ask" data-device-story><div className="container ask-container"><div className="ask-copy"><div className="eyebrow">04 — MEET YOUR RELATIONSHIP MEMORY</div><h2>“Who was that<br />person who <span className="serif-accent">…?</span>”</h2><p>Ask the way you remember. Doot looks through your own contacts, notes, meetings and promises — and brings the right person back to mind.</p><div className="privacy-note"><LockKeyhole size={14} /> Your data. Your network. Your answer.</div></div>
               <div className="ask-device-stage" role="region" aria-label="Ask Doot live demo">
-                {activeChapter === 'ask' && <motion.div className="story-phone-shared" layoutId="story-phone" transition={{ layout: { duration: .75, ease: [0.22, 1, 0.36, 1] } }}><Device mode="ai" theme={theme} /></motion.div>}
+                <AnimatePresence initial={false}>
+                  {activeChapter === 'ask' && <motion.div key="ask-preview" className="story-phone-shared" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .25 }}><Device mode="ai" theme={theme} /></motion.div>}
+                </AnimatePresence>
               </div>
             </div></section>
 
@@ -307,19 +321,20 @@ export default function Home() {
               </article>
             </div></div></section>
           </div>
-          {!['features', 'all-features', 'plans', 'ask', 'explorer', 'trust'].includes(activeChapter) && <aside className="story-device-rail" aria-label="Doot app preview">
-            <div className="story-device-inner">
-              <div className="hero-constellation" aria-hidden="true"><span className="constellation-node node-a">AM</span><span className="constellation-node node-b">RD</span><span className="constellation-node node-c">PN</span><span className="constellation-node node-d">✳</span><svg viewBox="0 0 620 560" preserveAspectRatio="none"><path d="M80 160 C180 70 225 190 300 260 S430 380 545 150" /><path d="M100 430 C210 360 220 150 430 115" /><path d="M80 160 C160 300 300 390 500 420" /></svg></div>
-              <div className="hero-visual-label label-top"><span className="pulse-dot" /> YOUR RELATIONSHIP, IN MOTION</div>
-              <motion.div className="story-phone-shared" layoutId="story-phone" transition={{ layout: { duration: .75, ease: [0.22, 1, 0.36, 1] } }}>
-                <Device mode={deviceMode} theme={theme} featureIndex={activeExplorer} />
-              </motion.div>
-              <div className="hero-visual-label label-bottom">SCROLL TO EXPLORE <ArrowDown size={12} /></div>
-              <div className="hero-star star-a">✳</div><div className="hero-star star-b">✧</div>
-            </div>
-          </aside>}
-        </div>
-      </LayoutGroup>
+          <AnimatePresence initial={false}>
+            {!['features', 'all-features', 'plans', 'ask', 'explorer', 'trust'].includes(activeChapter) && <motion.aside key="story-device-rail" className="story-device-rail" aria-label="Doot app preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .25 }}>
+              <div className="story-device-inner">
+                <div className="hero-constellation" aria-hidden="true"><span className="constellation-node node-a">AM</span><span className="constellation-node node-b">RD</span><span className="constellation-node node-c">PN</span><span className="constellation-node node-d">✳</span><svg viewBox="0 0 620 560" preserveAspectRatio="none"><path d="M80 160 C180 70 225 190 300 260 S430 380 545 150" /><path d="M100 430 C210 360 220 150 430 115" /><path d="M80 160 C160 300 300 390 500 420" /></svg></div>
+                <div className="hero-visual-label label-top"><span className="pulse-dot" /> YOUR RELATIONSHIP, IN MOTION</div>
+                <div className="story-phone-shared">
+                  <Device mode={deviceMode} theme={theme} featureIndex={activeExplorer} />
+                </div>
+                <div className="hero-visual-label label-bottom">SCROLL TO EXPLORE <ArrowDown size={12} /></div>
+                <div className="hero-star star-a">✳</div><div className="hero-star star-b">✧</div>
+              </div>
+            </motion.aside>}
+          </AnimatePresence>
+      </div>
 
       <section ref={pricingSectionRef} className="section pricing-section container" id="plans" data-device-story>
         <div className="section-heading">
@@ -374,10 +389,6 @@ export default function Home() {
           </div>
           <div
             className="day-experience"
-            onPointerEnter={(event) => {
-              if (event.pointerType !== 'touch') setDayHoverPaused(true);
-            }}
-            onPointerLeave={() => setDayHoverPaused(false)}
             onFocusCapture={(event) => {
               if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setDayFocusPaused(true);
             }}
